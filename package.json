@@ -8,13 +8,30 @@
     "type": "git",
     "url": "git+https://github.com/heysteff-com/n8n-nodes-heysteff.git"
   },
-  "keywords": ["n8n-community-node-package", "heysteff", "whatsapp", "instagram", "messenger", "sms", "gmail"],
-  "files": ["dist", "README.md", "README.en.md", "LICENSE"],
-  "publishConfig": { "access": "public" },
+  "keywords": [
+    "n8n-community-node-package",
+    "heysteff",
+    "whatsapp",
+    "instagram",
+    "messenger",
+    "sms",
+    "gmail"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "n8n": {
     "n8nNodesApiVersion": 1,
     "strict": true,
-    "credentials": ["dist/credentials/HeysteffApi.credentials.js"],
+    "credentials": [
+      "dist/credentials/HeysteffApi.credentials.js"
+    ],
     "nodes": [
       "dist/nodes/Heysteff/Heysteff.node.js",
       "dist/nodes/HeysteffTrigger/HeysteffTrigger.node.js"
@@ -25,9 +42,11 @@
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
-    "n8n-workflow": "2.13.1"
+    "n8n-workflow": "2.13.1",
+    "typescript": "^5.9.3"
   },
   "scripts": {
+    "test": "npm run build && node --test tests/*.test.cjs",
     "build": "tsc -p tsconfig.build.json && node scripts/copy-icons.mjs",
     "typecheck": "tsc --noEmit"
   }
